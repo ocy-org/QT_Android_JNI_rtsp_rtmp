@@ -3,6 +3,9 @@
 基于 **Qt 6.8 (QML) + Media3/ExoPlayer** 的 Android 视频流播放器。这是一个简单的案例，QT android 通过JNI调用3个JAVA接口，实现调用ExoPlayer显示RTSP/RTMP流媒体的功能。<br>
 QML 负责交互界面，播放由 Android 原生 ExoPlayer 全屏渲染，支持 **RTSP** 与 **RTMP** 两种协议拉流。<br>
 
+## 效果图
+<img width="1080" height="2280" alt="51152189991b0b646e98ddfa7960d1ae" src="https://github.com/user-attachments/assets/4f4d2dca-fb88-474a-852b-cc436935fb32" /><br>
+
 ## RTSP/RTMP流媒体通信结构
 
 PC端-RTSP/RTMP推流应用 -----> mediamtx流媒体服务器工具 <-------> 安卓端 RTSP/RTMP 播放器 <br>
