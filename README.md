@@ -1,26 +1,26 @@
 # Qt RTSP/RTMP 播放器（Qt for Android）
 
-基于 **Qt 6.8 (QML) + Media3/ExoPlayer** 的 Android 视频流播放器。
-QML 负责交互界面，播放由 Android 原生 ExoPlayer 全屏渲染，支持 **RTSP** 与 **RTMP** 两种协议拉流。
+基于 **Qt 6.8 (QML) + Media3/ExoPlayer** 的 Android 视频流播放器。这是一个简单的案例，QT android 通过JNI调用3个JAVA接口，实现调用ExoPlayer显示RTSP/RTMP流媒体的功能。<br>
+QML 负责交互界面，播放由 Android 原生 ExoPlayer 全屏渲染，支持 **RTSP** 与 **RTMP** 两种协议拉流。<br>
 
 ## RTSP/RTMP流媒体通信结构
 
 PC端-RTSP/RTMP推流应用 -----> mediamtx流媒体服务器工具 <-------> 安卓端 RTSP/RTMP 播放器 <br>
-【PC端-RTSP/RTMP推流应用】之前有分享的QT桌面应用，【mediamtx流媒体服务器工具】是一个开源的工具，我分享有博文：
+【PC端-RTSP/RTMP推流应用】之前有分享的QT桌面应用，【mediamtx流媒体服务器工具】是一个开源的工具，我分享有博文：<br>
 https://blog.csdn.net/liangyuna8787/article/details/169463601?spm=1001.2014.3001.5502 <br>
 
 ### PC端-RTSP/RTMP推流应用
 
-<img width="465" height="343" alt="image" src="https://github.com/user-attachments/assets/6be66f9e-a2ce-4bdf-a125-15b8a18873df" />
-代码项目地址：https://github.com/ocy-org/FFmpeg-rtsprtmp/tree/main/Rtspclient
+<img width="465" height="343" alt="image" src="https://github.com/user-attachments/assets/6be66f9e-a2ce-4bdf-a125-15b8a18873df" /><br>
+代码项目地址：https://github.com/ocy-org/FFmpeg-rtsprtmp/tree/main/Rtspclient<br>
 
 ### PC端-RTSP/RTMP推流应用
 
-https://gitcode.com/GitHub_Trending/me/mediamtx?utm_source=highlight_word_gitcode&word=mediamtx&isLogin=1&from_link=1c794f7728f55d241373118f34ea9fe0
-git上的一个开源项目，支持多种流媒体协议。
-<img width="1134" height="178" alt="image" src="https://github.com/user-attachments/assets/a640bf1b-5417-490c-8acb-97091106d71e" />
+https://gitcode.com/GitHub_Trending/me/mediamtx?utm_source=highlight_word_gitcode&word=mediamtx&isLogin=1&from_link=1c794f7728f55d241373118f34ea9fe0<br>
+git上的一个开源项目，支持多种流媒体协议。<br>
+<img width="1134" height="178" alt="image" src="https://github.com/user-attachments/assets/a640bf1b-5417-490c-8acb-97091106d71e" /><br>
 
-## 功能特性
+## 安卓端 RTSP/RTMP 播放器 功能特性
 
 - 🎛️ QML 配置界面：协议下拉框（RTSP/RTMP）、服务器 IP、端口、流路径、URL 实时预览
 - 🔄 端口自动跟随协议：RTSP → 8554，RTMP → 1935（手动修改过端口则不覆盖）
@@ -82,15 +82,9 @@ QML(播放) → PlayerController.playStream() [Q_INVOKABLE]
 
 **环境要求**
 
-- Qt 6.8+（含 Android 套件）
+- Qt 6.10（含 Android 套件）
 - Android SDK 35 + 配套 NDK
 - JDK 17、Gradle AGP 8.10.1
-
-**步骤**
-
-1. Qt Creator 打开 `CMakeLists.txt`，选择 Android Kit（arm64-v8a / x86_64）
-2. 首次构建自动下载 Media3 依赖
-3. 部署到真机/模拟器运行
 
 **服务器准备**（任选其一）
 
@@ -113,28 +107,3 @@ ffplay rtmp://<ip>:1935/live
 3. 点【▶ 播放】→ 跳转原生全屏播放
 4. 【■ 停止】或按返回键退出并释放资源
 
-## 🐛 调试与排错
-
-```bash
-adb logcat -s QtPlayer default qt.main QtNative
-```
-
-| 现象 | 原因 | 处理 |
-| :--- | :--- | :--- |
-| 点播放无反应 | QML 实例化方式与 C++ 注册方式不匹配 | 用 `PlayerController { id: player }`，勿依赖 setContextProperty |
-| `No implementation found for ...playerStatusChanged` | C++ 导出函数名与 Java 包名/类名不一致 | 核对 `Java_com_yourcompany_QtBridge_playerStatusChanged` |
-| 原生播放页打开即崩 | Manifest 缺 `configChanges`，prepare 时旋转重建 | 补齐 configChanges 配置 |
-| 状态回传后 UI 未更新 | 回调未切回 Qt 主线程 | 确认使用 `Qt::QueuedConnection` + `QMetaObject::invokeMethod` |
-| RTMP 连接失败 | 服务器未开 1935 端口 / 无推流 | 先用 ffplay 验证服务器侧 |
-| `ClassNotFoundException: RtmpDataSource` | 依赖未添加或未 Gradle Sync | 检查 build.gradle 并同步 |
-
-## 🗺️ 后续路线（阶段二）
-
-- 真嵌入 QML：`SurfaceTexture` → 自定义 `QQuickItem` 渲染，视频作为 QML Item（九宫格监控、Qt 控件悬浮于视频之上）
-- 断流自动重连
-- 多路播放
-- 录屏 / 抓帧
-
-## 📄 许可
-
-仅用于内部学习与项目开发。
