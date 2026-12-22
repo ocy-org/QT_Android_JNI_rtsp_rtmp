@@ -4,7 +4,8 @@
 QML 负责交互界面，播放由 Android 原生 ExoPlayer 全屏渲染，支持 **RTSP** 与 **RTMP** 两种协议拉流。<br>
 
 ## 效果图
-<img width="1080" height="2280" alt="51152189991b0b646e98ddfa7960d1ae" src="https://github.com/user-attachments/assets/4f4d2dca-fb88-474a-852b-cc436935fb32" /><br>
+<img width="1080" height="2280" alt="2f3e2518eebb5181cd158c0c2f01d352" src="https://github.com/user-attachments/assets/ea376b6a-c958-4092-a4f3-e2de6f4d9fba" />
+
 
 ## RTSP/RTMP流媒体通信结构
 
