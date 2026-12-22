@@ -12,7 +12,13 @@ https://blog.csdn.net/liangyuna8787/article/details/169463601?spm=1001.2014.3001
 ### PC端-RTSP/RTMP推流应用
 
 <img width="465" height="343" alt="image" src="https://github.com/user-attachments/assets/6be66f9e-a2ce-4bdf-a125-15b8a18873df" />
+代码项目地址：https://github.com/ocy-org/FFmpeg-rtsprtmp/tree/main/Rtspclient
 
+### PC端-RTSP/RTMP推流应用
+
+https://gitcode.com/GitHub_Trending/me/mediamtx?utm_source=highlight_word_gitcode&word=mediamtx&isLogin=1&from_link=1c794f7728f55d241373118f34ea9fe0
+git上的一个开源项目，支持多种流媒体协议。
+<img width="1134" height="178" alt="image" src="https://github.com/user-attachments/assets/a640bf1b-5417-490c-8acb-97091106d71e" />
 
 ## 功能特性
 
